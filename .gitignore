@@ -1,0 +1,12 @@
+/target
+/dist
+/vendor/vscodium
+/vendor/vscodium.zip
+/vendor/vscode
+/vendor/vscode.zip
+/vendor/nsis.zip
+/vscode-src
+node_modules
+/test
+*.vscodium.bak
+/installer/.vscode

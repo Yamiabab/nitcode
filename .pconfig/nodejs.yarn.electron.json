@@ -1,0 +1,38 @@
+{
+  "name": "Electron (yarn)",
+  "id": "nodejs.yarn.electron",
+  "version": "0.0.1",
+  "description": "Electron desktop app installed with yarn",
+  "nfiles": [
+    "main.js",
+    "preload.js",
+    "index.html"
+  ],
+  "tools": {
+    "node": {
+      "windows": "wget https://nodejs.org/dist/v22.14.0/node-v22.14.0-x64.msi",
+      "linux": "sudo apt-get install -y nodejs npm",
+      "macos": "brew install node"
+    },
+    "yarn": {
+      "windows": "npm install -g yarn",
+      "linux": "sudo apt-get install -y yarn",
+      "macos": "brew install yarn"
+    }
+  },
+  "ccommand": [
+    "yarn init -y",
+    "node -e \"const fs=require('fs');const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.name=p.name.toLowerCase().replace(/[^a-z0-9._-]+/g,'-');fs.writeFileSync('package.json',JSON.stringify(p,null,2))\"",
+    "npm pkg set main=main.js",
+    "yarn add -D electron",
+    "node -e \"process.env.ELECTRON_MIRROR='https://npmmirror.com/mirrors/electron/';require('child_process').execFileSync(process.execPath,['node_modules/electron/install.js'],{stdio:'inherit'})\""
+  ],
+  "run": [
+    "yarn electron ."
+  ],
+  "contents": {
+    "main.js": "const { app, BrowserWindow } = require('electron');\nconst path = require('path');\n\nfunction createWindow() {\n  const win = new BrowserWindow({\n    width: 1000,\n    height: 700,\n    webPreferences: { preload: path.join(__dirname, 'preload.js') }\n  });\n  win.loadFile('index.html');\n}\n\napp.whenReady().then(createWindow);\n\napp.on('window-all-closed', () => {\n  if (process.platform !== 'darwin') app.quit();\n});\n",
+    "preload.js": "window.addEventListener('DOMContentLoaded', () => {});\n",
+    "index.html": "<!doctype html>\n<html>\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Electron</title>\n  </head>\n  <body>\n    <h1>Electron</h1>\n  </body>\n</html>\n"
+  }
+}

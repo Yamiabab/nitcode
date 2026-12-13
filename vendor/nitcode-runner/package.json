@@ -1,0 +1,23 @@
+{
+  "name": "nitcode-runner",
+  "displayName": "Nitcode Runner",
+  "publisher": "nitcode",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.70.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "nitcode.runProject",
+        "title": "Run Project",
+        "icon": "$(play)"
+      },
+      {
+        "command": "nitcode.fixProject",
+        "title": "Fix Project",
+        "icon": "$(tools)"
+      }
+    ]
+  }
+}

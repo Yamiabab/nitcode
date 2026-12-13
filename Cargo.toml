@@ -1,0 +1,27 @@
+[package]
+name = "Nitcode"
+version = "2026.12.0"
+edition = "2024"
+
+[dependencies]
+bezel = "0.2.36"
+gpui = { package = "bezel-gpui", version = "0.3.34" }
+gpui_platform = { package = "bezel-gpui-platform", version = "0.3.34", features = ["font-kit"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = "0.17"
+zip = "2"
+gpui-editor = "0.2"
+
+[patch.crates-io]
+gpui-unofficial = { path = "vendor/gpui-unofficial" }
+gpui-editor = { path = "vendor/gpui-editor" }
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
